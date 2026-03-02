@@ -92,7 +92,7 @@ class PseudobinaryCDecoder:
         sensors = ['PRS', 'RAD', 'RA2', 'RA3', 'RAS', 'ENC', 'BUB',
                            'BAT', 'SST', 'ATM', 'PSD', 'RSD', 'PR2', 'SW1',
                            'SW2', 'TST', 'TS2', 'TS3', 'TMA', 'WAV', 'WMX',
-                           'WDR', 'RIN', 'Avail', 'Avail', 'Avail', 'Avail',
+                           'WDR', 'RIN', 'AT2', 'Avail', 'Avail', 'Avail',
                            'Avail', 'Avail', 'SW1 samples', 'SW2 samples', 'PRS samples']
 
         # Check if the data is missing the starting "0" and prepend it if necessary.
@@ -163,7 +163,7 @@ class PseudobinaryCDecoder:
                 elif sensor == 'BAT':
                     # Convert to volts.
                     measurement /= 10
-                elif sensor == 'ATM':
+                elif sensor in ['ATM', 'AT2']:
                     # Convert to hPa.
                     measurement /= 10
                 elif sensor == 'SST':
@@ -229,7 +229,7 @@ class PseudobinaryCDecoder:
             # Set measurement precision based on the sensor.
             if entry['sensor'] in ['SW1', 'SW2']:
                 measurement_format = "{:.0f}"
-            elif entry['sensor'] in ['BAT', 'ATM', 'SST', 'RSD']:
+            elif entry['sensor'] in ['BAT', 'ATM', 'AT2', 'SST', 'RSD']:
                 measurement_format = "{:.1f}"
             else:
                 measurement_format = "{:.3f}"
